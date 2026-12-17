@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7edf2" />
+  <title>Petal — Medication & Wellbeing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MY PERSONAL WELLBEING SPACE</p>
+        <h1>Petal <span>✿</span></h1>
+      </div>
+      <div class="date-pill" id="today-label"></div>
+    </header>
+
+    <section class="welcome card">
+      <div>
+        <p class="eyebrow">MEDICATION LOG</p>
+        <h2>Taking it one day at a time.</h2>
+        <p class="muted">A gentle place to keep track of your routine and how you feel.</p>
+      </div>
+      <div class="flower" aria-hidden="true">✿</div>
+    </section>
+
+    <section class="section">
+      
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR ROUTINE</p>
+      <h2>Medication</h2>
+    </div>
+    <button class="button button-small" id="show-med-form">
+      + Add
+    </button>
+  </div>
+
+  <form id="med-form" class="card form-card hidden">
+    <label for="med-name">Medication name</label>
+    <input id="med-name" name="name" maxlength="60"
+      required placeholder="Medication name" />
+
+    <label for="med-time">Reminder time</label>
+    <input id="med-time" name="time" type="time" required />
+
+    <label for="med-instructions">Notes (optional)</label>
+    <input id="med-instructions" name="instructions"
+      maxlength="100" placeholder="Optional notes" />
+
+    <p class="hint">Follow your prescribed medication schedule.</p>
+
+    <div class="form-actions">
+      <button type="button" class="button button-quiet"
+        id="cancel-med">Cancel</button>
+      <button type="submit" class="button">Save medication</button>
+    </div>
+  </form>
+
+  <div id="medication-list" class="stack"></div>
+  <p id="empty-medications" class="empty-state card">
+    No medications added yet.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR RECORDS</p>
+      <h2>Medication history</h2>
+    </div>
+  </div>
+
+  <div class="card form-card">
+    <label for="history-date">Choose a date</label>
+    <input type="date" id="history-date" />
+    <div id="history-list" class="stack"></div>
+  </div>
+</section>
+
+
+      <form id="med-form" class="card form-card hidden">
+        <label for="med-name">Medication name</label>
+        <input id="med-name" name="name" maxlength="60" required placeholder="e.g. Medication name" />
+        <label for="med-time">Usual time (optional)</label>
+        <input id="med-time" name="time" type="time" />
+        <label for="med-instructions">Prescribed instructions (optional)</label>
+        <input id="med-instructions" name="instructions" maxlength="100" placeholder="Enter the instructions from your clinician" />
+        <p class="hint">Use the schedule and instructions given by your prescriber.</p>
+        <div class="form-actions">
+          <button type="button" class="button button-quiet" id="cancel-med">Cancel</button>
+          <button type="submit" class="button">Save medication</button>
+        </div>
+      </form>
+
+      <div id="medication-list" class="stack"></div>
+      <p id="empty-medications" class="empty-state card">No medications added yet. Add one to begin your tracker.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">HOW ARE YOU?</p><h2>Mood check-in</h2></div>
+      </div>
+      <div class="card mood-card">
+        <p class="muted">Choose the mood that feels closest right now.</p>
+        <div class="mood-options" id="mood-options">
+          <button type="button" class="mood-option" data-mood="Great"><span>☀️</span>Great</button>
+          <button type="button" class="mood-option" data-mood="Okay"><span>🌷</span>Okay</button>
+          <button type="button" class="mood-option" data-mood="Low"><span>☁️</span>Low</button>
+          <button type="button" class="mood-option" data-mood="Anxious"><span>🫧</span>Anxious</button>
+          <button type="button" class="mood-option" data-mood="Overwhelmed"><span>🌧️</span>Overwhelmed</button>
+        </div>
+        <p class="saved-note" id="mood-saved"></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div><p class="eyebrow">NOTICE & RECORD</p><h2>Symptoms & notes</h2></div>
+      </div>
+      <form id="notes-form" class="card form-card">
+        <label for="symptoms">Symptoms or side effects you've noticed</label>
+        <textarea id="symptoms" rows="3" maxlength="800" placeholder="What have you noticed today?"></textarea>
+        <label for="journal">Anything else you want to remember?</label>
+        <textarea id="journal" rows="3" maxlength="1200" placeholder="Sleep, appetite, stress, context, questions for your clinician..."></textarea>
+        <button class="button" type="submit">Save today's check-in</button>
+        <p class="saved-note" id="notes-saved" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer>
+      <p>Made for gentle, consistent check-ins. ✿</p>
+     
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
