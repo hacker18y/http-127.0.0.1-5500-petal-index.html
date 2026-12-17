@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "petal-cache-v1";
+const CACHE_NAME = "petal-cache-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -8,6 +8,8 @@ const FILES_TO_CACHE = [
   "./app.js",
   "./manifest.json",
   "./icon.svg"
+  "./icon-192.png",
+"./icon-512.png"
 ];
 
 // Install and cache the application files.
